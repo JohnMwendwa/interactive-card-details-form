@@ -42,7 +42,7 @@
           </div>
         </aside>
         <section class="form__container">
-          <form>
+          <form novalidate>
             <div class="form__group">
               <label for="card__name">Cardholder Name</label>
               <input
@@ -50,9 +50,12 @@
                 id="card__name"
                 name="card__name"
                 maxlength="20"
+                autocomplete="cc-name"
+                aria-describedby="name-error"
+                aria-invalid="false"
                 placeholder="e.g. Jane Appleseed"
               />
-              <span class="name__error"></span>
+              <span class="name__error" id="name-error" aria-live="polite"></span>
             </div>
             <div class="form__group">
               <label for="card__number">Card Number</label>
@@ -61,9 +64,13 @@
                 id="card__number"
                 name="card__number"
                 maxlength="16"
-                placeholder="e.g. 1234 5678 9123 0000"
+                inputmode="numeric"
+                autocomplete="cc-number"
+                aria-describedby="number-error"
+                aria-invalid="false"
+                placeholder="e.g. 1234567891230000"
               />
-              <span class="num__error"></span>
+              <span class="num__error" id="number-error" aria-live="polite"></span>
             </div>
             <div class="wrapper">
               <div class="form__group">
@@ -75,6 +82,10 @@
                     name="card__month"
                     placeholder="MM"
                     maxlength="2"
+                    inputmode="numeric"
+                    autocomplete="cc-exp-month"
+                    aria-describedby="expiry-error"
+                    aria-invalid="false"
                   />
                   <input
                     type="text"
@@ -82,9 +93,14 @@
                     name="card__year"
                     placeholder="YY"
                     maxlength="2"
+                    inputmode="numeric"
+                    autocomplete="cc-exp-year"
+                    aria-label="Expiration year"
+                    aria-describedby="expiry-error"
+                    aria-invalid="false"
                   />
                 </div>
-                <span class="exp__error"></span>
+                <span class="exp__error" id="expiry-error" aria-live="polite"></span>
               </div>
               <div class="form__group">
                 <label for="card__cvc">CVC</label>
@@ -94,8 +110,12 @@
                   name="card__cvc"
                   placeholder="e.g. 123"
                   maxlength="3"
+                  inputmode="numeric"
+                  autocomplete="cc-csc"
+                  aria-describedby="cvc-error"
+                  aria-invalid="false"
                 />
-                <span class="cvc__error"></span>
+                <span class="cvc__error" id="cvc-error" aria-live="polite"></span>
               </div>
             </div>
 
@@ -108,7 +128,7 @@
               <img src="images/icon-complete.svg" alt="checkmark" />
               <h2>Thank you!</h2>
               <p>We've added your card details</p>
-              <button id="continue">Continue</button>
+              <button id="continue" type="button">Continue</button>
             </div>
           </section>
         </section>
